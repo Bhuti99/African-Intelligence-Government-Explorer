@@ -81,7 +81,11 @@ const services=[
 ["Education","Schools, learning and education support","Education","https://www.education.gov.za/"],
 ["Housing","Housing programmes and application information","Human Settlements","https://www.dhs.gov.za/"],
 ["Jobs & skills","Public employment and skills programmes","Employment","https://www.labour.gov.za/"],
-["Business support","Business registration and public support","CIPC","https://www.cipc.co.za/"]
+["Business support","Business registration and public support","CIPC","https://www.cipc.co.za/"],
+["Police & safety","Find policing information and official safety resources","SAPS","https://www.saps.gov.za/"],
+["Tax","Tax registration, filing and payments","SARS","https://www.sars.gov.za/"],
+["Transport","National transport policy and public transport information","Transport","https://www.transport.gov.za/"],
+["Water & sanitation","Water services and sanitation information","Water and Sanitation","https://www.dws.gov.za/"]
 ];
 const serviceGrid=document.getElementById("serviceGrid"),serviceDetail=document.getElementById("serviceDetail");
 services.forEach(item=>{const button=document.createElement("button");button.type="button";button.className="service-button";const title=document.createElement("strong");title.textContent=item[0];const description=document.createElement("small");description.textContent=item[1];button.append(title,description);button.addEventListener("click",()=>{document.querySelectorAll(".service-button").forEach(el=>el.classList.remove("active"));button.classList.add("active");serviceDetail.replaceChildren();const label=document.createElement("span");label.className="detail-kicker";label.textContent="SERVICE GUIDE / "+item[2].toUpperCase();const heading=document.createElement("h3");heading.textContent=item[0];const paragraph=document.createElement("p");paragraph.textContent=item[1]+". Check the responsible institution’s official website for current requirements, fees, appointments and application steps. This guide does not yet store live application data.";const link=document.createElement("a");link.className="inline-link";link.href=item[3];link.target="_blank";link.rel="noopener";link.textContent="Visit "+item[2]+" official website ↗";serviceDetail.append(label,heading,paragraph,link);});serviceGrid.appendChild(button);});
