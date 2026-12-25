@@ -2,70 +2,88 @@
   "source": "https://www.gov.za/links/provincial-government",
   "sourceName": "South African Government — Provincial government directory",
   "lastChecked": "2026-12-25",
-  "note": "Official provincial government and legislature links are taken from the South African Government's provincial directory. Office-holder names and contact details are intentionally not included until separately verified. Each province profile links to an official coat-of-arms explanation or the National Archives provincial coats-of-arms gallery. Initial badges in the directory are navigation markers, not official logos.",
+  "note": "Official provincial websites and directory links are listed. Direct email and phone details appear only when verified on an official government contact page.",
   "provinces": [
     {
       "name": "Eastern Cape",
       "website": "https://www.ecprov.gov.za/",
       "legislature": null,
       "status": "official-link",
-      "coatArmsSource": "https://ecprov.gov.za/AboutUs/CoatOfArms"
+      "coatArmsSource": "https://ecprov.gov.za/AboutUs/CoatOfArms",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/provincial-local-government"
     },
     {
       "name": "Free State",
       "website": "https://www.freestateonline.fs.gov.za/",
       "legislature": null,
       "status": "official-link",
-      "coatArmsSource": "https://www.nationalarchives.gov.za/provincial-coats-arms"
+      "coatArmsSource": "https://www.nationalarchives.gov.za/provincial-coats-arms",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/provincial-local-government"
     },
     {
       "name": "Gauteng",
       "website": "https://www.gauteng.gov.za/",
       "legislature": "https://www.gpl.gov.za/",
       "status": "official-link",
-      "coatArmsSource": "https://www.nationalarchives.gov.za/provincial-coats-arms"
+      "coatArmsSource": "https://www.nationalarchives.gov.za/provincial-coats-arms",
+      "phones": [
+        "011 355 6000",
+        "0800 22 88 27"
+      ],
+      "emails": [
+        "hotline@gauteng.gov.za"
+      ],
+      "contactSource": "https://www.gov.za/about-government/contact-directory/provincial-gov/gauteng-provincial-government",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/provincial-local-government"
     },
     {
       "name": "KwaZulu-Natal",
       "website": "https://www.kznonline.gov.za/",
       "legislature": "https://www.kznlegislature.gov.za/",
       "status": "official-link",
-      "coatArmsSource": "https://www.nationalarchives.gov.za/provincial-coats-arms"
+      "coatArmsSource": "https://www.nationalarchives.gov.za/provincial-coats-arms",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/provincial-local-government"
     },
     {
       "name": "Limpopo",
       "website": "https://www.limpopo.gov.za/",
       "legislature": null,
       "status": "official-link",
-      "coatArmsSource": "https://www.limpopo.gov.za/?page_id=3414"
+      "coatArmsSource": "https://www.limpopo.gov.za/?page_id=3414",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/provincial-local-government"
     },
     {
       "name": "Mpumalanga",
       "website": "https://www.mpumalanga.gov.za/",
       "legislature": "https://www.mpuleg.gov.za/",
       "status": "official-link",
-      "coatArmsSource": "https://www.mpg.gov.za/coat-of-arms"
+      "coatArmsSource": "https://www.mpg.gov.za/coat-of-arms",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/provincial-local-government"
     },
     {
       "name": "Northern Cape",
       "website": "https://www.northern-cape.gov.za/",
       "legislature": "https://www.ncpleg.gov.za/",
       "status": "official-link",
-      "coatArmsSource": "https://www.nationalarchives.gov.za/provincial-coats-arms"
+      "coatArmsSource": "https://www.nationalarchives.gov.za/provincial-coats-arms",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/provincial-local-government"
     },
     {
       "name": "North West",
       "website": "https://www.nwpg.gov.za/",
       "legislature": "https://www.nwpl.gov.za/",
       "status": "official-link",
-      "coatArmsSource": "https://www.nationalarchives.gov.za/provincial-coats-arms"
+      "coatArmsSource": "https://www.nationalarchives.gov.za/provincial-coats-arms",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/provincial-local-government"
     },
     {
       "name": "Western Cape",
       "website": "https://www.westerncape.gov.za/",
       "legislature": null,
       "status": "official-link",
-      "coatArmsSource": "https://www.westerncape.gov.za/provincial-coat-arms"
+      "coatArmsSource": "https://www.westerncape.gov.za/provincial-coat-arms",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/provincial-local-government"
     }
-  ]
+  ],
+  "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/provincial-local-government"
 }
