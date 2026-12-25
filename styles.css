@@ -33,3 +33,21 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .government-diagram svg{display:block;width:100%;height:auto}
 .diagram-caption{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;color:var(--muted);font-size:9px;padding:0 4px 6px}
 @media(max-width:720px){.visual-guide{grid-template-columns:1fr;padding:0 24px 55px;gap:15px}.visual-guide-copy p{max-width:100%}.government-diagram{padding:5px}.diagram-caption{font-size:8px}}
+
+
+/* Searchable national directory */
+.directory-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:22px 0 16px}
+.directory-search{display:flex;align-items:center;gap:10px;flex:1;max-width:560px;border:1px solid var(--line);background:var(--panel);padding:0 13px;height:48px}
+.directory-search span{font-size:23px;color:var(--gold)}
+.directory-search input{width:100%;min-width:0;background:transparent;border:0;outline:0;color:var(--text);font:inherit;font-size:12px}
+.directory-count{font-size:10px;color:var(--muted);white-space:nowrap}
+.department-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.department-card{display:flex;flex-direction:column;min-height:155px;padding:17px;background:var(--panel);border:1px solid var(--line);transition:border-color .2s,transform .2s}
+.department-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.department-card .department-symbol{color:var(--gold);font-size:18px}
+.department-card h3{font-size:13px;line-height:1.35;margin:9px 0 6px}
+.department-card p{font-size:10px;color:var(--muted);line-height:1.55;margin:0 0 13px;flex:1}
+.department-card a{font-size:10px;color:var(--gold);border-top:1px solid var(--line);padding-top:10px}
+.directory-empty{grid-column:1/-1;padding:25px;border:1px dashed var(--line);color:var(--muted);font-size:12px}
+@media(max-width:720px){.department-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.directory-toolbar{align-items:flex-start;flex-direction:column}.directory-search{max-width:none;width:100%}}
+@media(max-width:390px){.department-grid{grid-template-columns:1fr}}
