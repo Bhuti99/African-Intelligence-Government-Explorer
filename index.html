@@ -48,6 +48,17 @@
       </div>
     </section>
     <section class="search-section" data-screen="home"><label for="globalSearch">WHAT ARE YOU LOOKING FOR?</label><div class="search-box"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search government, services, institutions..."><kbd>/</kbd></div><div id="searchResults" class="search-results" hidden></div></section>
+    <section class="dashboard-section" data-screen="home" aria-labelledby="dashboard-title">
+      <div class="dashboard-heading"><div><span class="dashboard-kicker">YOUR CIVIC HOME</span><h2 id="dashboard-title">What would you like to explore?</h2><p>Choose a topic and find your way around South African government.</p></div><span class="dashboard-live"><i></i> EXPLORE</span></div>
+      <div class="dashboard-grid">
+        <a class="dashboard-card dash-government" href="#national"><span class="dashboard-art"><b>🏛️</b><small>HOW THE COUNTRY WORKS</small></span><span class="dashboard-card-copy"><strong>Government</strong><small>Departments, Parliament and national institutions</small><em>Explore <b>↗</b></em></span></a>
+        <a class="dashboard-card dash-provinces" href="#provincial"><span class="dashboard-art"><b>🗺️</b><small>NINE PROVINCES</small></span><span class="dashboard-card-copy"><strong>Provinces</strong><small>Meet your provincial government</small><em>Explore <b>↗</b></em></span></a>
+        <a class="dashboard-card dash-municipalities" href="#local"><span class="dashboard-art"><b>🏘️</b><small>YOUR COMMUNITY</small></span><span class="dashboard-card-copy"><strong>Municipalities</strong><small>Discover local government and services</small><em>Explore <b>↗</b></em></span></a>
+        <a class="dashboard-card dash-services" href="#services"><span class="dashboard-art"><b>🪪</b><small>EVERYDAY HELP</small></span><span class="dashboard-card-copy"><strong>Public services</strong><small>IDs, grants, health, education and more</small><em>Find help <b>↗</b></em></span></a>
+        <a class="dashboard-card dash-accountability" href="#accountability"><span class="dashboard-art"><b>🛡️</b><small>KNOW YOUR OPTIONS</small></span><span class="dashboard-card-copy"><strong>Accountability</strong><small>Where to report problems and get support</small><em>Learn more <b>↗</b></em></span></a>
+        <a class="dashboard-card dash-search" href="#explore"><span class="dashboard-art"><b>🔎</b><small>FIND INFORMATION</small></span><span class="dashboard-card-copy"><strong>Explore the system</strong><small>Understand the three spheres of government</small><em>Start exploring <b>↗</b></em></span></a>
+      </div>
+    </section>
     <section class="section" id="explore" data-screen="home">
       <div class="section-heading"><div><div class="eyebrow">01 / THE SYSTEM</div><h2>Explore government</h2></div><p>Three spheres work together, each with different responsibilities.</p></div>
       <div class="sphere-grid">
@@ -148,7 +159,7 @@
     <button type="button" data-screen-link="national"><span class="nav-icon">▤</span><span>Government</span></button>
     <button type="button" data-screen-link="provinces"><span class="nav-icon">⌖</span><span>Provinces</span></button>
     <button type="button" data-screen-link="services"><span class="nav-icon">♡</span><span>Services</span></button>
-    <button type="button" data-screen-link="accountability"><span class="nav-icon">✓</span><span>Help</span></button>
+    <button type="button" data-screen-link="local"><span class="nav-icon">⌂</span><span>Municipal</span></button>
   </nav>
   <footer><a class="brand" href="#"><span class="brand-mark">AI</span><span><strong>AFRICAN INTELLIGENCE</strong><small>GOVERNMENT EXPLORER</small></span></a><p>Understand the system. Know your options. Take part.</p><small>Independent civic information project · South Africa</small></footer>
   <script src="app.js"></script>
