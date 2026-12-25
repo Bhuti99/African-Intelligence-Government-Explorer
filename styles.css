@@ -18,3 +18,8 @@ button:disabled{opacity:.55;cursor:not-allowed}
 /* Provincial profile actions */
 .province-profile-links{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px}
 .province-profile-links a{font-size:11px}
+
+.province-responsibilities-title{font-size:11px;color:var(--text);margin:18px 0 7px}
+.province-responsibilities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px;margin:0;padding-left:17px;color:var(--muted);font-size:11px}
+.province-responsibilities li::marker{color:var(--gold)}
+@media(max-width:520px){.province-responsibilities{grid-template-columns:1fr}}
