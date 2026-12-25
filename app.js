@@ -106,6 +106,13 @@ function renderProvinceExplorer(records,metadata){
         links.appendChild(legislature);
       }
       provinceDetail.appendChild(links);
+      const contacts=document.createElement("div");contacts.className="directory-contacts province-contacts";
+      contacts.appendChild(document.createElement("strong")).textContent="Government contact";
+      if(province.phones&&province.phones.length)province.phones.forEach(number=>{const row=document.createElement("a");row.href="tel:"+number.replace(/[^+0-9]/g,"");row.textContent="☎ "+number;contacts.appendChild(row);});
+      if(province.emails&&province.emails.length)province.emails.forEach(address=>{const row=document.createElement("a");row.href="mailto:"+address;row.textContent="✉ "+address;contacts.appendChild(row);});
+      if(!province.phones&&!province.emails){const note=document.createElement("small");note.textContent="Direct phone and email are not listed in this profile.";contacts.appendChild(note);}
+      const contactLink=document.createElement("a");contactLink.href=province.contactSource||province.contactDirectoryUrl||"https://www.gov.za/about-government/contact-directory/provincial-local-government";contactLink.target="_blank";contactLink.rel="noopener noreferrer";contactLink.textContent="Official provincial contact record ↗";contacts.appendChild(contactLink);
+      provinceDetail.appendChild(contacts);
       const source=document.createElement("p");
       source.className="source-note";
       source.textContent="Directory source: "+metadata.sourceName+" · Last checked: "+metadata.lastChecked;
@@ -180,7 +187,15 @@ function renderDepartments(query=""){
     const title=document.createElement("h3");title.textContent=item.name;
     const description=document.createElement("p");description.textContent=item.responsibility;
     const link=document.createElement("a");link.href=item.website;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Official website ↗";
-    card.append(symbol,title,description,link);departmentGrid.appendChild(card);
+    card.append(symbol,title,description,link);
+    const contacts=document.createElement("div");contacts.className="directory-contacts";
+    const contactHeading=document.createElement("strong");contactHeading.textContent="Contact";
+    contacts.appendChild(contactHeading);
+    if(item.phones&&item.phones.length){item.phones.forEach(number=>{const row=document.createElement("a");row.href="tel:"+number.replace(/[^+0-9]/g,"");row.textContent="☎ "+number;contacts.appendChild(row);});}
+    if(item.emails&&item.emails.length){item.emails.forEach(address=>{const row=document.createElement("a");row.href="mailto:"+address;row.textContent="✉ "+address;contacts.appendChild(row);});}
+    if(!item.phones&&!item.emails){const note=document.createElement("small");note.textContent="Direct phone or email not listed here.";contacts.appendChild(note);}
+    const source=document.createElement("a");source.href=item.contactSource||item.contactDirectoryUrl||"https://www.gov.za/about-government/contact-directory";source.target="_blank";source.rel="noopener noreferrer";source.textContent="Official contact record ↗";contacts.appendChild(source);
+    card.appendChild(contacts);departmentGrid.appendChild(card);
   });
 }
 fetch("./data/departments.json")
