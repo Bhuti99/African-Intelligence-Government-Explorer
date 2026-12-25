@@ -31,3 +31,13 @@ const menuToggle=document.getElementById("menuToggle"),mainNav=document.getEleme
 menuToggle.addEventListener("click",()=>{const isOpen=mainNav.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(isOpen));});
 mainNav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{mainNav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");}));
 document.addEventListener("keydown",event=>{if(event.key==="/"&&document.activeElement!==search&&document.activeElement.tagName!=="INPUT"&&document.activeElement.tagName!=="TEXTAREA"){event.preventDefault();search.focus();}});
+
+
+// Register the offline app shell when served over HTTPS (including GitHub Pages).
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch(error => {
+      console.warn("Offline support could not be enabled:", error);
+    });
+  });
+}
