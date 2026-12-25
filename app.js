@@ -19,7 +19,7 @@ function renderProvinceExplorer(records,metadata){
       const crest=document.createElement("div");
       crest.className="identity-crest-placeholder";
       crest.setAttribute("aria-label","Official coat of arms source link, emblem image not yet embedded");
-      crest.textContent=item.name.split(/\\s+/).map(word=>word[0]).join("").slice(0,3).toUpperCase();
+      crest.textContent=item.name.split(/\s+/).map(word=>word[0]).join("").slice(0,3).toUpperCase();
       const name=document.createElement("strong");
       name.textContent=item.name;
       const note=document.createElement("small");
@@ -45,7 +45,7 @@ function renderProvinceExplorer(records,metadata){
     const crest=document.createElement("span");
     crest.className="province-marker";
     crest.setAttribute("aria-hidden","true");
-    crest.textContent=province.name.split(/\\s+/).map(word=>word[0]).join("").slice(0,3).toUpperCase();
+    crest.textContent=province.name.split(/\s+/).map(word=>word[0]).join("").slice(0,3).toUpperCase();
     const details=document.createElement("span");
     details.className="province-button-name";
     const name=document.createElement("strong");
