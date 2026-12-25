@@ -107,6 +107,45 @@ searchItems.push(
 );
 const search=document.getElementById("globalSearch"),results=document.getElementById("searchResults");
 search.addEventListener("input",()=>{const query=search.value.trim().toLowerCase();results.replaceChildren();if(!query){results.hidden=true;return;}const matches=searchItems.filter(item=>(item[0]+" "+item[1]).toLowerCase().includes(query));if(matches.length===0){const empty=document.createElement("p");empty.className="source-note";empty.textContent="No match yet. Try a broader search term.";results.appendChild(empty);}matches.forEach(item=>{const link=document.createElement("a");link.href="#"+item[2];const title=document.createElement("strong");title.textContent=item[0];const detail=document.createElement("small");detail.textContent=item[1];link.append(title,detail);link.addEventListener("click",()=>{results.hidden=true;search.value="";});results.appendChild(link);});results.hidden=false;});
+
+
+// Load the national directory from a separately sourced data file.
+const departmentGrid=document.getElementById("departmentGrid");
+const departmentSearch=document.getElementById("departmentSearch");
+const departmentCount=document.getElementById("departmentCount");
+let nationalOrganisations=[];
+function renderDepartments(query=""){
+  const term=query.trim().toLowerCase();
+  const matches=nationalOrganisations.filter(item=>(item.name+" "+item.responsibility).toLowerCase().includes(term));
+  departmentGrid.replaceChildren();
+  departmentCount.textContent=matches.length+" of "+nationalOrganisations.length+" organisations";
+  if(!matches.length){const empty=document.createElement("p");empty.className="directory-empty";empty.textContent="No match found. Try another word, such as health, tax, police or education.";departmentGrid.appendChild(empty);return;}
+  matches.forEach(item=>{
+    const card=document.createElement("article");card.className="department-card";
+    const symbol=document.createElement("span");symbol.className="department-symbol";symbol.textContent="◈";
+    const title=document.createElement("h3");title.textContent=item.name;
+    const description=document.createElement("p");description.textContent=item.responsibility;
+    const link=document.createElement("a");link.href=item.website;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Official website ↗";
+    card.append(symbol,title,description,link);departmentGrid.appendChild(card);
+  });
+}
+fetch("./data/departments.json")
+  .then(response=>{if(!response.ok)throw new Error("National directory unavailable");return response.json();})
+  .then(data=>{
+    nationalOrganisations=data.organisations||[];
+    renderDepartments(departmentSearch.value);
+    const source=document.getElementById("departmentSource");
+    source.textContent="Source: "+data.sourceName+" · Last checked: "+data.lastChecked+" · "+data.note;
+    nationalOrganisations.forEach(item=>searchItems.push([item.name,item.responsibility+" Official website: "+item.website,"departments"]));
+    if(search.value.trim())search.dispatchEvent(new Event("input"));
+  })
+  .catch(error=>{
+    console.warn("National directory could not be loaded:",error);
+    departmentCount.textContent="Directory unavailable";
+    const message=document.createElement("p");message.className="directory-empty";message.textContent="The directory could not load. Please check your internet connection or visit the official national government directory.";departmentGrid.replaceChildren(message);
+  });
+departmentSearch.addEventListener("input",()=>renderDepartments(departmentSearch.value));
+
 const menuToggle=document.getElementById("menuToggle"),mainNav=document.getElementById("mainNav");
 menuToggle.addEventListener("click",()=>{const isOpen=mainNav.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(isOpen));});
 mainNav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{mainNav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");}));
