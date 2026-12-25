@@ -2,7 +2,7 @@
   "source": "https://www.gov.za/about-government/contact-directory/provincial-local-government",
   "sourceName": "South African Government — Provincial and Local Government Directory",
   "lastChecked": "2026-12-25",
-  "note": "Municipality names and categories are based on the official provincial and local government directory. Office-holder details and direct contacts are not added until verified.",
+  "note": "Municipality names are grouped by province. Each profile links to the official government directory. Direct website, email and phone details are shown only for municipalities with a verified individual government directory record.",
   "provinces": {
     "Eastern Cape": [
       "Alfred Nzo District Municipality",
@@ -277,5 +277,19 @@
       "West Coast District Municipality",
       "Witzenberg Local Municipality"
     ]
+  },
+  "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/provincial-local-government",
+  "municipalityContacts": {
+    "City of Johannesburg Metropolitan Municipality": {
+      "website": "https://www.joburg.org.za/",
+      "phones": [
+        "0860 562 874",
+        "011 407 6111"
+      ],
+      "emails": [
+        "joburgconnect@joburg.org.za"
+      ],
+      "contactSource": "https://www.gov.za/about-government/contact-directory/gp-municipalities/city-johannesburg-metropolitan-municipality"
+    }
   }
 }
