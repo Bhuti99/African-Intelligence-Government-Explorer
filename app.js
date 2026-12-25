@@ -25,6 +25,15 @@ const searchItems=[
 ["Education","Schools and education support","services"],
 ["Public Protector","Independent oversight and complaints","accountability"]
 ];
+// Expand the search index with every visible province and citizen-service category.
+provinces.forEach(name => searchItems.push([name, "Provincial government in " + name, "provincial"]));
+services.forEach(item => searchItems.push([item[0], item[1] + " · Responsible institution: " + item[2], "services"]));
+searchItems.push(
+  ["Municipalities", "Metropolitan, district and local municipalities", "local"],
+  ["Chapter 9 institutions", "Independent constitutional institutions that support democracy", "accountability"],
+  ["South African Human Rights Commission", "Human rights complaints and oversight", "accountability"],
+  ["Corruption complaints", "Find public accountability and oversight channels", "accountability"]
+);
 const search=document.getElementById("globalSearch"),results=document.getElementById("searchResults");
 search.addEventListener("input",()=>{const query=search.value.trim().toLowerCase();results.replaceChildren();if(!query){results.hidden=true;return;}const matches=searchItems.filter(item=>(item[0]+" "+item[1]).toLowerCase().includes(query));if(matches.length===0){const empty=document.createElement("p");empty.className="source-note";empty.textContent="No match yet. Try a broader search term.";results.appendChild(empty);}matches.forEach(item=>{const link=document.createElement("a");link.href="#"+item[2];const title=document.createElement("strong");title.textContent=item[0];const detail=document.createElement("small");detail.textContent=item[1];link.append(title,detail);link.addEventListener("click",()=>{results.hidden=true;search.value="";});results.appendChild(link);});results.hidden=false;});
 const menuToggle=document.getElementById("menuToggle"),mainNav=document.getElementById("mainNav");
