@@ -268,3 +268,63 @@ body[data-current-screen="home"] .hero{margin-top:24px}
 .directory-contacts a:hover{text-decoration:underline}
 .directory-contacts small{font-size:.82rem;color:#667487;line-height:1.5}
 .province-contacts,.municipality-contacts{margin:16px 0}
+
+
+/* Compact, confident mobile layout — less scrolling, clearer type */
+:root{--heading:#102844;--ink:#172b45}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:500;line-height:1.5}
+h1,h2,h3,.brand strong,.section-heading,.sphere-card h3,.department-card h3,.everyday-card h3{font-weight:850;letter-spacing:-.035em}
+.hero h1{font-weight:900;letter-spacing:-.055em}
+.section h2,.everyday-heading h2,.visual-guide-copy h2{font-weight:900;letter-spacing:-.045em}
+.topbar nav a,.bottom-nav button,.button,.card-link,.province-button-name strong{font-weight:800}
+/* The home screen keeps the essential welcome, search and three-sphere entry points. */
+@media(max-width:720px){
+ body{padding-bottom:76px}
+ .hero{margin:10px 12px 8px;padding:24px 18px 16px;gap:2px;border-radius:15px}
+ .hero h1{font-size:clamp(36px,10vw,46px);line-height:1.02;margin:12px 0 9px}
+ .friendly-hero .hero-copy{font-size:13px;line-height:1.45;margin:0;max-width:34rem}
+ .hero-art{max-width:300px;margin:0 auto;width:100%}
+ .hero-art svg{max-height:155px}
+ .hero-art-caption{font-size:9px;margin-top:-7px}
+ .hero-note{font-size:9px;margin-top:12px}
+ .hero-actions{margin-top:15px;gap:10px}
+ .friendly-hero .button{padding:10px 13px;font-size:11px}
+ .text-link{font-size:10px}
+ .search-section{padding:10px 14px 16px}
+ .search-box{height:48px}
+ .section{margin:9px 12px;padding:19px 15px;border-radius:14px}
+ .section-heading{margin-bottom:15px}
+ .section h2{font-size:25px;line-height:1.08}
+ .section-heading>p{font-size:12px;line-height:1.45;margin-top:8px}
+ .sphere-grid{gap:8px}
+ .sphere-card{padding:14px;display:grid;grid-template-columns:58px 1fr;column-gap:10px;align-items:center}
+ .sphere-card .card-index{top:10px;right:10px;font-size:9px}
+ .sphere-illustration{grid-row:1/4;height:62px;margin:0}
+ .sphere-illustration svg{width:58px;height:52px}
+ .sphere-card h3{font-size:14px;margin:0 20px 3px 0}
+ .sphere-card p{font-size:11px;line-height:1.4;margin:0;min-height:0}
+ .sphere-card .card-link{grid-column:2;margin-top:7px;padding-top:6px;font-size:10px}
+ .visual-guide{display:none}
+ .everyday-section{display:none}
+ .province-grid{gap:7px}
+ .province-button{min-height:62px;padding:9px;grid-template-columns:34px 1fr 14px;gap:8px}
+ .province-marker{width:32px;height:32px;font-size:9px!important}
+ .province-button-name strong{font-size:11px}
+ .province-button-name small{font-size:8px}
+ .service-grid{gap:7px}
+ .service-button{min-height:76px;padding:11px}
+ .service-button strong{font-size:12px}
+ .service-button small{font-size:10px;line-height:1.35}
+ .department-grid{gap:7px}
+ .department-card{padding:11px}
+ .department-card h3{font-size:12px}
+ .department-card p{font-size:10px;line-height:1.4}
+ .directory-contacts{padding:9px;margin-top:9px;gap:5px}
+ .directory-contacts a{font-size:10px}
+ .bottom-nav{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+}
+@media(min-width:721px){
+ .hero{padding-top:48px;padding-bottom:42px;min-height:0}
+ .section{padding-top:30px;padding-bottom:30px}
+ .everyday-section{padding-top:28px;padding-bottom:28px}
+}
