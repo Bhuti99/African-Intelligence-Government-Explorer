@@ -3,217 +3,294 @@
   "sourceUrl": "https://www.gov.za/nr/about-government/government-system/national-departments",
   "directoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments",
   "lastChecked": "2026-12-25",
-  "note": "Official website links are listed by gov.za. Short explanations are plain-language summaries for learning, not legal definitions. Some organisations listed on the government directory are public bodies or government components rather than departments.",
+  "note": "Official websites are listed for each organisation. Email addresses and telephone numbers are shown only where confirmed on an official government source. For other organisations, use the linked official government contact directory.",
   "organisations": [
     {
       "name": "Agriculture",
       "website": "https://www.nda.gov.za/",
-      "responsibility": "Agriculture, farming support and food production."
+      "responsibility": "Agriculture, farming support and food production.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "Basic Education",
       "website": "https://www.education.gov.za/",
-      "responsibility": "Public schooling, school policy and basic education."
+      "responsibility": "Public schooling, school policy and basic education.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments",
+      "phones": [
+        "012 357 3000",
+        "0800 202 933"
+      ],
+      "emails": [
+        "info@dbe.gov.za",
+        "callcentre@dbe.gov.za"
+      ],
+      "contactSource": "https://www.gov.za/faq/contact-information/where-can-i-find-contact-details-national-and-provincial-departments"
     },
     {
       "name": "Civilian Secretariat for Police Service",
       "website": "https://www.policesecretariat.gov.za/",
-      "responsibility": "Civilian policy support and oversight of policing."
+      "responsibility": "Civilian policy support and oversight of policing.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "Communications and Digital Technologies",
       "website": "https://www.dcdt.gov.za/",
-      "responsibility": "Communications policy, digital services and technology development."
+      "responsibility": "Communications policy, digital services and technology development.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "Cooperative Governance and Traditional Affairs",
       "website": "https://www.cogta.gov.za/",
-      "responsibility": "Support for municipalities, cooperative governance and traditional affairs."
+      "responsibility": "Support for municipalities, cooperative governance and traditional affairs.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments",
+      "phones": [
+        "012 334 0600"
+      ],
+      "emails": [
+        "info@cogta.gov.za"
+      ],
+      "contactSource": "https://www.cogta.gov.za/index.php/dcog-contact-list-2/"
     },
     {
       "name": "Correctional Services",
       "website": "https://www.dcs.gov.za/",
-      "responsibility": "Correctional centres, rehabilitation and offender reintegration."
+      "responsibility": "Correctional centres, rehabilitation and offender reintegration.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "Defence",
       "website": "https://www.dod.mil.za/",
-      "responsibility": "National defence and the South African National Defence Force."
+      "responsibility": "National defence and the South African National Defence Force.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "Electricity and Energy",
       "website": "https://www.dmre.gov.za/",
-      "responsibility": "Energy policy, electricity planning and energy resources."
+      "responsibility": "Energy policy, electricity planning and energy resources.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "Employment and Labour",
       "website": "https://www.labour.gov.za/",
-      "responsibility": "Labour standards, employment services and workplace protections."
+      "responsibility": "Labour standards, employment services and workplace protections.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "Forestry, Fisheries and the Environment",
       "website": "https://www.dffe.gov.za/",
-      "responsibility": "Environmental protection, biodiversity, forestry and fisheries."
+      "responsibility": "Environmental protection, biodiversity, forestry and fisheries.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "Government Communication and Information System",
       "website": "https://www.gcis.gov.za/",
-      "responsibility": "Public communication and access to government information."
+      "responsibility": "Public communication and access to government information.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "Health",
       "website": "https://www.health.gov.za/",
-      "responsibility": "National health policy and coordination of public health services."
+      "responsibility": "National health policy and coordination of public health services.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments",
+      "phones": [
+        "012 395 8000",
+        "0800 012 322"
+      ],
+      "emails": [
+        "info@health.gov.za",
+        "healthhotline@health.gov.za"
+      ],
+      "contactSource": "https://www.health.gov.za/contact-us/"
     },
     {
       "name": "Higher Education and Training",
       "website": "https://www.dhet.gov.za/",
-      "responsibility": "Universities, colleges, skills development and post-school education."
+      "responsibility": "Universities, colleges, skills development and post-school education.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "Home Affairs",
       "website": "https://www.dha.gov.za/",
-      "responsibility": "Identity documents, citizenship, civil registration and immigration."
+      "responsibility": "Identity documents, citizenship, civil registration and immigration.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "Human Settlements",
       "website": "https://www.dhs.gov.za/",
-      "responsibility": "Housing policy and human settlements programmes."
+      "responsibility": "Housing policy and human settlements programmes.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "Independent Police Investigative Directorate",
       "website": "https://www.ipid.gov.za/",
-      "responsibility": "Independent investigation of specified complaints involving the police."
+      "responsibility": "Independent investigation of specified complaints involving the police.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "International Relations and Cooperation",
       "website": "https://www.dirco.gov.za/",
-      "responsibility": "Foreign policy, diplomacy and consular services."
+      "responsibility": "Foreign policy, diplomacy and consular services.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "Justice and Constitutional Development",
       "website": "https://www.justice.gov.za/",
-      "responsibility": "Justice policy, legal administration and constitutional development."
+      "responsibility": "Justice policy, legal administration and constitutional development.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "Land Reform and Rural Development",
       "website": "https://www.dlrrd.gov.za/",
-      "responsibility": "Land reform, restitution and rural development."
+      "responsibility": "Land reform, restitution and rural development.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "Military Veterans",
       "website": "https://www.dmv.gov.za/",
-      "responsibility": "Support programmes and services for military veterans."
+      "responsibility": "Support programmes and services for military veterans.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "Mineral and Petroleum Resources",
       "website": "https://www.dmre.gov.za/",
-      "responsibility": "Mineral and petroleum resource policy and regulation."
+      "responsibility": "Mineral and petroleum resource policy and regulation.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "National School of Government",
       "website": "https://www.thensg.gov.za/",
-      "responsibility": "Training and professional development for public servants."
+      "responsibility": "Training and professional development for public servants.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "National Treasury",
       "website": "https://www.treasury.gov.za/",
-      "responsibility": "Public finances, budgeting and fiscal policy."
+      "responsibility": "Public finances, budgeting and fiscal policy.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "Office of the Chief Justice",
       "website": "https://www.judiciary.org.za/",
-      "responsibility": "Administration and support of the superior courts."
+      "responsibility": "Administration and support of the superior courts.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "Planning, Monitoring and Evaluation",
       "website": "https://www.dpme.gov.za/",
-      "responsibility": "Government planning, monitoring and evaluation."
+      "responsibility": "Government planning, monitoring and evaluation.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "Public Service and Administration",
       "website": "https://www.dpsa.gov.za/",
-      "responsibility": "Public service policy and administration."
+      "responsibility": "Public service policy and administration.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments",
+      "phones": [
+        "012 336 1063",
+        "012 336 1000"
+      ],
+      "emails": [
+        "info@dpsa.gov.za"
+      ],
+      "contactSource": "https://www.gov.za/nr/about-government/contact-directory/departments/public-service-and-administration-department"
     },
     {
       "name": "Public Service Commission",
       "website": "https://www.psc.gov.za/",
-      "responsibility": "Oversight of public administration and public-service standards."
+      "responsibility": "Oversight of public administration and public-service standards.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "Public Works and Infrastructure",
       "website": "https://www.publicworks.gov.za/",
-      "responsibility": "Government property, public works and infrastructure coordination."
+      "responsibility": "Government property, public works and infrastructure coordination.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "Science, Technology and Innovation",
       "website": "https://www.dsti.gov.za/",
-      "responsibility": "National science, technology and innovation policy."
+      "responsibility": "National science, technology and innovation policy.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "Small Business Development",
       "website": "https://www.dsbd.gov.za/",
-      "responsibility": "Support for small businesses and entrepreneurship."
+      "responsibility": "Support for small businesses and entrepreneurship.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "Social Development",
       "website": "https://www.dsd.gov.za/",
-      "responsibility": "Social development policy and social assistance coordination."
+      "responsibility": "Social development policy and social assistance coordination.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "South African Police Service",
       "website": "https://www.saps.gov.za/",
-      "responsibility": "Policing, crime prevention and public safety."
+      "responsibility": "Policing, crime prevention and public safety.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "South African Revenue Service",
       "website": "https://www.sars.gov.za/",
-      "responsibility": "Tax and customs administration."
+      "responsibility": "Tax and customs administration.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "State Security Agency",
       "website": "https://www.ssa.gov.za/",
-      "responsibility": "National security intelligence functions."
+      "responsibility": "National security intelligence functions.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "Sport, Arts and Culture",
       "website": "https://www.dsac.gov.za/",
-      "responsibility": "Sport, arts, culture and heritage programmes."
+      "responsibility": "Sport, arts, culture and heritage programmes.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "Statistics South Africa",
       "website": "https://www.statssa.gov.za/",
-      "responsibility": "Official national statistics and population data."
+      "responsibility": "Official national statistics and population data.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "Tourism",
       "website": "https://www.tourism.gov.za/",
-      "responsibility": "Tourism policy and development of the tourism sector."
+      "responsibility": "Tourism policy and development of the tourism sector.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "Trade, Industry and Competition",
       "website": "https://www.thedtic.gov.za/",
-      "responsibility": "Industrial development, trade and competition policy."
+      "responsibility": "Industrial development, trade and competition policy.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "Transport",
       "website": "https://www.transport.gov.za/",
-      "responsibility": "National transport policy and transport infrastructure."
+      "responsibility": "National transport policy and transport infrastructure.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "Water and Sanitation",
       "website": "https://www.dws.gov.za/",
-      "responsibility": "Water resources, water services and sanitation policy."
+      "responsibility": "Water resources, water services and sanitation policy.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "Women, Youth and Persons with Disabilities",
       "website": "https://www.dwypd.gov.za/",
-      "responsibility": "Coordination of inclusion and empowerment policy for these groups."
+      "responsibility": "Coordination of inclusion and empowerment policy for these groups.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     },
     {
       "name": "The Presidency",
       "website": "https://www.thepresidency.gov.za/",
-      "responsibility": "Support for the President and coordination of national executive priorities."
+      "responsibility": "Support for the President and coordination of national executive priorities.",
+      "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments"
     }
-  ]
+  ],
+  "contactDirectoryUrl": "https://www.gov.za/about-government/contact-directory/national-government/departments",
+  "lastContactReview": "2026-12-25"
 }
