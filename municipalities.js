@@ -1,0 +1,124 @@
+(() => {
+  const root = document.getElementById("municipalityExplorer");
+  const provinceGrid = document.getElementById("provinceGrid");
+  if (!root || !provinceGrid) return;
+
+  let directory = null;
+  let selectedProvince = "";
+  let activeType = "All";
+  let searchTerm = "";
+
+  const typeOf = name => name.includes("Metropolitan Municipality") ? "Metro" :
+    name.includes("District Municipality") ? "District" : "Local";
+
+  function make(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function render() {
+    if (!directory || !selectedProvince) return;
+    const names = directory.provinces[selectedProvince] || [];
+    const filtered = names.filter(name =>
+      (activeType === "All" || typeOf(name) === activeType) &&
+      name.toLowerCase().includes(searchTerm)
+    );
+
+    root.replaceChildren();
+    root.hidden = false;
+    const heading = make("div", "municipality-heading");
+    heading.append(make("span", "detail-kicker", "LOCAL GOVERNMENT / " + selectedProvince.toUpperCase()));
+    heading.append(make("h3", "", "Municipalities in " + selectedProvince));
+    heading.append(make("p", "municipality-intro", "Choose a municipality to open its information card. Municipalities are grouped by their legal type."));
+    root.append(heading);
+
+    const toolbar = make("div", "municipality-toolbar");
+    const search = make("input", "municipality-search");
+    search.type = "search";
+    search.placeholder = "Search municipalities in " + selectedProvince + "...";
+    search.setAttribute("aria-label", "Search municipalities");
+    search.value = searchTerm;
+    search.addEventListener("input", () => { searchTerm = search.value.toLowerCase().trim(); render(); });
+    toolbar.append(search);
+    const count = make("span", "directory-count", filtered.length + " of " + names.length + " listed");
+    toolbar.append(count);
+    root.append(toolbar);
+
+    const filters = make("div", "municipality-filters");
+    ["All", "Metro", "District", "Local"].forEach(type => {
+      const button = make("button", activeType === type ? "municipality-filter active" : "municipality-filter", type);
+      button.type = "button";
+      button.setAttribute("aria-pressed", String(activeType === type));
+      button.addEventListener("click", () => { activeType = type; render(); });
+      filters.append(button);
+    });
+    root.append(filters);
+
+    const cards = make("div", "municipality-cards");
+    filtered.forEach(name => {
+      const type = typeOf(name);
+      const card = make("button", "municipality-card");
+      card.type = "button";
+      card.append(make("span", "municipality-type", type === "Metro" ? "CATEGORY A · METRO" : type === "District" ? "CATEGORY C · DISTRICT" : "CATEGORY B · LOCAL"));
+      card.append(make("strong", "", name));
+      card.append(make("span", "municipality-open", "Open profile →"));
+      card.addEventListener("click", () => showProfile(name, type));
+      cards.append(card);
+    });
+    if (!filtered.length) cards.append(make("p", "source-note", "No municipalities match that search."));
+    root.append(cards);
+    root.append(make("p", "source-note", "Directory source: " + directory.sourceName + " · Last checked: " + directory.lastChecked + ". Names are shown as listed by the source."));
+  }
+
+  function showProfile(name, type) {
+    const old = root.querySelector(".municipality-profile");
+    if (old) old.remove();
+    const profile = make("article", "municipality-profile");
+    profile.append(make("span", "detail-kicker", "MUNICIPALITY PROFILE"));
+    profile.append(make("h3", "", name));
+    const category = type === "Metro" ? "Category A — metropolitan municipality" :
+      type === "District" ? "Category C — district municipality" : "Category B — local municipality";
+    profile.append(make("p", "municipality-category", category));
+    const description = type === "Metro"
+      ? "A metropolitan municipality governs a large urban area and exercises the municipal powers assigned to it."
+      : type === "District"
+        ? "A district municipality coordinates district-wide planning and works with local municipalities in its area."
+        : "A local municipality provides local government in its area and works with its district municipality where applicable.";
+    profile.append(make("p", "", description));
+    profile.append(make("p", "source-note", "Mayor, councillors, wards, service contacts, budgets and current performance will appear here as each record is verified. We will not publish guessed names or contact details."));
+    const link = make("a", "inline-link", "Open official government directory ↗");
+    link.href = directory.source;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    profile.append(link);
+    const close = make("button", "profile-close", "Close profile");
+    close.type = "button";
+    close.addEventListener("click", () => profile.remove());
+    profile.append(close);
+    root.append(profile);
+    profile.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  provinceGrid.addEventListener("click", event => {
+    const button = event.target.closest(".province-button");
+    if (!button) return;
+    selectedProvince = button.childNodes.length > 1 ? button.childNodes[1].textContent.trim() : button.textContent.trim();
+    activeType = "All";
+    searchTerm = "";
+    if (directory) render();
+  });
+
+  fetch("./data/municipalities.json")
+    .then(response => { if (!response.ok) throw new Error("Municipality directory unavailable"); return response.json(); })
+    .then(data => {
+      directory = data;
+      root.hidden = true;
+      if (selectedProvince) render();
+    })
+    .catch(() => {
+      root.hidden = false;
+      root.replaceChildren(make("p", "source-note", "The municipality directory could not load. Please try again when you are online."));
+    });
+})();
