@@ -26,6 +26,17 @@ function renderProvinceExplorer(records,metadata){
       const description=document.createElement("p");
       description.textContent="South Africa’s provincial sphere has its own Legislature, Premier and Executive Council. Use the official provincial portal for current government information. This explorer does not yet publish unverified office-holder names or contact details.";
       provinceDetail.append(label,title,description);
+      const responsibilitiesTitle=document.createElement("h4");
+      responsibilitiesTitle.className="province-responsibilities-title";
+      responsibilitiesTitle.textContent="Examples of provincial responsibilities";
+      const responsibilities=document.createElement("ul");
+      responsibilities.className="province-responsibilities";
+      ["Education","Health services","Human settlements","Agriculture","Environment and nature conservation","Public transport and provincial roads","Tourism and regional development","Social development"].forEach(item=>{
+        const entry=document.createElement("li");
+        entry.textContent=item;
+        responsibilities.appendChild(entry);
+      });
+      provinceDetail.append(responsibilitiesTitle,responsibilities);
       const links=document.createElement("div");
       links.className="province-profile-links";
       const portal=document.createElement("a");
