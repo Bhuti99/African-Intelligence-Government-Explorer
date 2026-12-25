@@ -29,6 +29,15 @@
     root.replaceChildren();
     root.hidden = false;
     const heading = make("div", "municipality-heading");
+    const breadcrumb = make("div", "explorer-breadcrumb");
+    const provinceBack = make("button", "breadcrumb-back", "← All provinces");
+    provinceBack.type = "button";
+    provinceBack.addEventListener("click", () => {
+      root.hidden = true;
+      provinceGrid.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    breadcrumb.append(provinceBack, make("span", "breadcrumb-current", " / " + selectedProvince));
+    heading.append(breadcrumb);
     heading.append(make("span", "detail-kicker", "LOCAL GOVERNMENT / " + selectedProvince.toUpperCase()));
     heading.append(make("h3", "", "Municipalities in " + selectedProvince));
     heading.append(make("p", "municipality-intro", "Choose a municipality to open its information card. Municipalities are grouped by their legal type."));
@@ -76,6 +85,9 @@
     const old = root.querySelector(".municipality-profile");
     if (old) old.remove();
     const profile = make("article", "municipality-profile");
+    const breadcrumb = make("div", "explorer-breadcrumb");
+    breadcrumb.append(make("span", "breadcrumb-muted", "Provinces"), make("span", "breadcrumb-separator", " / "), make("span", "breadcrumb-muted", selectedProvince), make("span", "breadcrumb-separator", " / "), make("strong", "breadcrumb-current", name));
+    profile.append(breadcrumb);
     profile.append(make("span", "detail-kicker", "MUNICIPALITY PROFILE"));
     profile.append(make("h3", "", name));
     const category = type === "Metro" ? "Category A — metropolitan municipality" :
@@ -93,9 +105,12 @@
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     profile.append(link);
-    const close = make("button", "profile-close", "Close profile");
+    const close = make("button", "profile-close", "← Back to municipalities");
     close.type = "button";
-    close.addEventListener("click", () => profile.remove());
+    close.addEventListener("click", () => {
+      profile.remove();
+      root.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
     profile.append(close);
     root.append(profile);
     profile.scrollIntoView({ behavior: "smooth", block: "nearest" });
