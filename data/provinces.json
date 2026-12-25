@@ -1,0 +1,62 @@
+{
+  "source": "https://www.gov.za/links/provincial-government",
+  "sourceName": "South African Government — Provincial government directory",
+  "lastChecked": "2026-12-25",
+  "note": "Official provincial government and legislature links are taken from the South African Government's provincial directory. Office-holder names and contact details are intentionally not included until separately verified.",
+  "provinces": [
+    {
+      "name": "Eastern Cape",
+      "website": "https://www.ecprov.gov.za/",
+      "legislature": "https://www.eclegislature.gov.za/",
+      "status": "official-link"
+    },
+    {
+      "name": "Free State",
+      "website": "https://www.freestateonline.fs.gov.za/",
+      "legislature": null,
+      "status": "official-link"
+    },
+    {
+      "name": "Gauteng",
+      "website": "https://www.gauteng.gov.za/",
+      "legislature": "https://www.gpl.gov.za/",
+      "status": "official-link"
+    },
+    {
+      "name": "KwaZulu-Natal",
+      "website": "https://www.kznonline.gov.za/",
+      "legislature": "https://www.kznlegislature.gov.za/",
+      "status": "official-link"
+    },
+    {
+      "name": "Limpopo",
+      "website": "https://www.limpopo.gov.za/",
+      "legislature": null,
+      "status": "official-link"
+    },
+    {
+      "name": "Mpumalanga",
+      "website": "https://www.mpumalanga.gov.za/",
+      "legislature": "https://www.mpuleg.gov.za/",
+      "status": "official-link"
+    },
+    {
+      "name": "Northern Cape",
+      "website": "https://www.northern-cape.gov.za/",
+      "legislature": "https://www.ncpleg.gov.za/",
+      "status": "official-link"
+    },
+    {
+      "name": "North West",
+      "website": "https://www.nwpg.gov.za/",
+      "legislature": "https://www.nwpl.gov.za/",
+      "status": "official-link"
+    },
+    {
+      "name": "Western Cape",
+      "website": "https://www.westerncape.gov.za/",
+      "legislature": null,
+      "status": "official-link"
+    }
+  ]
+}
