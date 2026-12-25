@@ -1,9 +1,43 @@
 let provinces=["Eastern Cape","Free State","Gauteng","KwaZulu-Natal","Limpopo","Mpumalanga","Northern Cape","North West","Western Cape"];
 const provinceGrid=document.getElementById("provinceGrid");
 const provinceDetail=document.getElementById("provinceDetail");
+const provinceIdentityGrid=document.getElementById("provinceIdentityGrid");
 function renderProvinceExplorer(records,metadata){
   provinces=records.map(item=>item.name);
   provinceGrid.replaceChildren();
+  if(provinceIdentityGrid){
+    provinceIdentityGrid.replaceChildren();
+    const identityHeading=document.createElement("div");
+    identityHeading.className="identity-directory-heading";
+    identityHeading.innerHTML="<span class=\"detail-kicker\">PROVINCIAL SYMBOLS</span><h3>Meet the nine provinces</h3><p>Each province has its own identity and coat of arms. Open the official source to see the authentic emblem.</p>";
+    provinceIdentityGrid.appendChild(identityHeading);
+    const identityCards=document.createElement("div");
+    identityCards.className="identity-card-grid";
+    records.forEach((item)=>{
+      const card=document.createElement("article");
+      card.className="identity-card";
+      const crest=document.createElement("div");
+      crest.className="identity-crest-placeholder";
+      crest.setAttribute("aria-label","Official coat of arms source link, emblem image not yet embedded");
+      crest.textContent=item.name.split(/\\s+/).map(word=>word[0]).join("").slice(0,3).toUpperCase();
+      const name=document.createElement("strong");
+      name.textContent=item.name;
+      const note=document.createElement("small");
+      note.textContent="Provincial coat of arms";
+      const link=document.createElement("a");
+      link.href=item.coatArmsSource || "https://www.nationalarchives.gov.za/provincial-coats-arms";
+      link.target="_blank";
+      link.rel="noopener noreferrer";
+      link.textContent="View official emblem ↗";
+      card.append(crest,name,note,link);
+      identityCards.appendChild(card);
+    });
+    provinceIdentityGrid.appendChild(identityCards);
+    const sourceNote=document.createElement("p");
+    sourceNote.className="source-note";
+    sourceNote.textContent="Official reference gallery: National Archives and Records Service of South Africa. These initials are navigation markers, not government logos.";
+    provinceIdentityGrid.appendChild(sourceNote);
+  }
   records.forEach((province,index)=>{
     const button=document.createElement("button");
     button.type="button";
