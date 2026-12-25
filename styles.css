@@ -259,3 +259,12 @@ body[data-current-screen="home"] .hero{margin-top:24px}
 .identity-card a{margin-top:3px;font-size:10px;font-weight:700;color:#805a19;text-decoration:underline}
 .identity-directory>.source-note{margin:13px 0 0}
 @media(max-width:560px){.identity-directory{padding:15px}.identity-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Verified public contact details */
+.directory-contacts{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin-top:14px;padding:13px 14px;background:#f5f8fb;border:1px solid #dce5ed;border-radius:12px}
+.directory-contacts>strong{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#172b45}
+.directory-contacts a{font-size:.88rem;color:#1d5b83;text-decoration:none;overflow-wrap:anywhere}
+.directory-contacts a:hover{text-decoration:underline}
+.directory-contacts small{font-size:.82rem;color:#667487;line-height:1.5}
+.province-contacts,.municipality-contacts{margin:16px 0}
