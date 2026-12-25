@@ -134,11 +134,23 @@
         : "A local municipality provides local government in its area and works with its district municipality where applicable.";
     profile.append(make("p", "", description));
     profile.append(make("p", "source-note", "Mayor, councillors, wards, service contacts, budgets and current performance will appear here as each record is verified. We will not publish guessed names or contact details."));
-    const link = make("a", "inline-link", "Open official government directory ↗");
-    link.href = directory.source;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    profile.append(link);
+    const contacts = directory.municipalityContacts && directory.municipalityContacts[name];
+    const contactPanel = make("div", "directory-contacts municipality-contacts");
+    contactPanel.append(make("strong", "", "Official contact details"));
+    if (contacts) {
+      if (contacts.website) { const website = make("a", "", "🌐 Official website ↗"); website.href = contacts.website; website.target = "_blank"; website.rel = "noopener noreferrer"; contactPanel.append(website); }
+      (contacts.phones || []).forEach(number => { const phone = make("a", "", "☎ " + number); phone.href = "tel:" + number.replace(/[^+0-9]/g, ""); contactPanel.append(phone); });
+      (contacts.emails || []).forEach(address => { const email = make("a", "", "✉ " + address); email.href = "mailto:" + address; contactPanel.append(email); });
+      const source = make("a", "", "Check source and latest details ↗"); source.href = contacts.contactSource; source.target = "_blank"; source.rel = "noopener noreferrer"; contactPanel.append(source);
+    } else {
+      contactPanel.append(make("small", "", "This municipality's direct phone and email have not yet been checked and published in this app."));
+      const directoryLink = make("a", "", "Find its official contact record ↗");
+      directoryLink.href = directory.contactDirectoryUrl || directory.source;
+      directoryLink.target = "_blank";
+      directoryLink.rel = "noopener noreferrer";
+      contactPanel.append(directoryLink);
+    }
+    profile.append(contactPanel);
     const close = make("button", "profile-close", "← Back to municipalities");
     close.type = "button";
     close.addEventListener("click", () => {
