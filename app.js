@@ -164,3 +164,31 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
     });
   });
 }
+
+
+// Screen navigation: keep the information, show only the section the visitor chose.
+const screenLinks=document.querySelectorAll("[data-screen-link]");
+const screenSections=document.querySelectorAll("[data-screen]");
+function showScreen(name){
+  const valid=["home","national","provinces","local","services","accountability","about"];
+  const screen=valid.includes(name)?name:"home";
+  screenSections.forEach(section=>{section.hidden=section.dataset.screen!==screen;});
+  screenLinks.forEach(button=>{
+    if(button.dataset.screenLink===screen)button.setAttribute("aria-current","page");
+    else button.removeAttribute("aria-current");
+  });
+  document.body.dataset.currentScreen=screen;
+  mainNav.classList.remove("open");
+  menuToggle.setAttribute("aria-expanded","false");
+  window.scrollTo({top:0,behavior:"auto"});
+}
+screenLinks.forEach(button=>button.addEventListener("click",()=>showScreen(button.dataset.screenLink)));
+document.addEventListener("click",event=>{
+  const link=event.target.closest('a[href^="#"]');
+  if(!link)return;
+  const id=link.getAttribute("href").slice(1);
+  if(!id){event.preventDefault();showScreen("home");return;}
+  const target=document.getElementById(id);
+  if(target&&target.dataset.screen){event.preventDefault();showScreen(target.dataset.screen);}
+});
+showScreen("home");
