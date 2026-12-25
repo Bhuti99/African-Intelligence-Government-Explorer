@@ -171,3 +171,13 @@ body[data-current-screen="home"] .hero{margin-top:24px}
 .municipality-category{font-weight:700}
 .profile-close{display:block;margin-top:14px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;padding:8px 12px;color:#172b45;font:inherit;font-size:11px;cursor:pointer}
 @media(max-width:520px){.municipality-explorer{padding:16px}.municipality-cards{grid-template-columns:1fr}.municipality-toolbar{align-items:stretch;flex-direction:column}.municipality-heading h3{font-size:20px}}
+
+
+/* Clear breadcrumbs and back navigation in the province explorer */
+.explorer-breadcrumb{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:13px;font-size:11px;color:#64748b}
+.breadcrumb-back{border:0;background:transparent;padding:4px 0;color:#805a19;font:inherit;font-weight:700;cursor:pointer}
+.breadcrumb-back:hover,.profile-close:hover{ text-decoration:underline }
+.breadcrumb-current{color:#172b45;font-weight:700}
+.breadcrumb-muted,.breadcrumb-separator{color:#64748b}
+.municipality-profile .explorer-breadcrumb{padding-bottom:11px;border-bottom:1px solid #dfe6ef}
+.profile-close{font-weight:700;color:#805a19}
