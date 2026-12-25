@@ -118,7 +118,7 @@
       credit.rel = "noopener noreferrer";
       logoPanel.append(credit);
     } else {
-      const initials = make("span", "municipality-logo-placeholder", name.split(/\\s+/).filter(word => !["Municipality","Metropolitan","Local","District"].includes(word)).slice(0,3).map(word => word[0]).join("").toUpperCase());
+      const initials = make("span", "municipality-logo-placeholder", name.split(/\s+/).filter(word => !["Municipality","Metropolitan","Local","District"].includes(word)).slice(0,3).map(word => word[0]).join("").toUpperCase());
       logoPanel.append(initials);
       logoPanel.append(make("small", "logo-pending", "Official logo not yet verified"));
     }
