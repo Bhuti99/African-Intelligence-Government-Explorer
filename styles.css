@@ -181,3 +181,33 @@ body[data-current-screen="home"] .hero{margin-top:24px}
 .breadcrumb-muted,.breadcrumb-separator{color:#64748b}
 .municipality-profile .explorer-breadcrumb{padding-bottom:11px;border-bottom:1px solid #dfe6ef}
 .profile-close{font-weight:700;color:#805a19}
+
+
+/* Friendly visual learning home — illustrations, plain language and stronger hierarchy */
+.friendly-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:center;overflow:hidden;background:linear-gradient(120deg,#fff 0%,#fff 55%,#f2f7f5 100%)}
+.hero-content{position:relative;z-index:1}
+.hero-art{min-width:0;position:relative}
+.hero-art svg{display:block;width:100%;height:auto;max-height:350px}
+.hero-art-caption{display:block;text-align:center;font-size:11px;color:#52647a;font-weight:650;margin-top:-3px}
+.hero-note{display:flex;align-items:center;gap:8px}
+.hero-note-dot{width:8px;height:8px;background:#27785c;border-radius:50%;display:inline-block}
+.friendly-hero .hero-copy{max-width:470px}
+.friendly-hero .hero-actions{gap:16px;flex-wrap:wrap}
+.friendly-hero .button{padding:14px 19px}
+.sphere-illustration{height:104px;display:flex;align-items:center;justify-content:flex-start;color:#9b7026;margin:0 0 10px}
+.sphere-illustration svg{width:128px;height:88px;display:block}
+.national-illustration{color:#9b7026}
+.provincial-illustration{color:#27785c}
+.local-illustration{color:#547ba4}
+.sphere-card{overflow:hidden}
+.sphere-card h3{font-size:17px}
+.sphere-card p{font-size:13px;line-height:1.65}
+.card-index{background:#f2f5f8;border-radius:99px;padding:4px 8px;color:#52647a}
+@media(max-width:720px){
+ .friendly-hero{grid-template-columns:1fr;gap:8px;padding-bottom:18px}
+ .hero-art{max-width:390px;margin:0 auto;width:100%}
+ .hero-art svg{max-height:245px}
+ .hero-art-caption{font-size:10px}
+ .sphere-illustration{height:88px}
+ .sphere-illustration svg{width:112px;height:78px}
+}
