@@ -8,6 +8,20 @@
   let activeType = "All";
   let searchTerm = "";
 
+  const municipalityLogos = {
+    "City of Cape Town Metropolitan Municipality": {
+      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_Cape_Town,_South_Africa.svg",
+      source: "https://commons.wikimedia.org/wiki/File:Logo_of_Cape_Town,_South_Africa.svg"
+    },
+    "Polokwane Local Municipality": {
+      image: "https://commons.wikimedia.org/wiki/Special:FilePath/City_of_Polokwane_logo.png",
+      source: "https://commons.wikimedia.org/wiki/File:City_of_Polokwane_logo.png"
+    }
+  };
+  function municipalityLogo(name) {
+    return municipalityLogos[name] || null;
+  }
+
   const typeOf = name => name.includes("Metropolitan Municipality") ? "Metro" :
     name.includes("District Municipality") ? "District" : "Local";
 
@@ -89,6 +103,25 @@
     breadcrumb.append(make("span", "breadcrumb-muted", "Provinces"), make("span", "breadcrumb-separator", " / "), make("span", "breadcrumb-muted", selectedProvince), make("span", "breadcrumb-separator", " / "), make("strong", "breadcrumb-current", name));
     profile.append(breadcrumb);
     profile.append(make("span", "detail-kicker", "MUNICIPALITY PROFILE"));
+    const logoInfo = municipalityLogo(name);
+    const logoPanel = make("div", "municipality-brand-panel");
+    if (logoInfo) {
+      const logo = document.createElement("img");
+      logo.src = logoInfo.image;
+      logo.alt = name + " logo";
+      logo.loading = "lazy";
+      logoPanel.append(logo);
+      const credit = make("a", "logo-credit", "Logo source and licence ↗");
+      credit.href = logoInfo.source;
+      credit.target = "_blank";
+      credit.rel = "noopener noreferrer";
+      logoPanel.append(credit);
+    } else {
+      const initials = make("span", "municipality-logo-placeholder", name.split(/\\s+/).filter(word => !["Municipality","Metropolitan","Local","District"].includes(word)).slice(0,3).map(word => word[0]).join("").toUpperCase());
+      logoPanel.append(initials);
+      logoPanel.append(make("small", "logo-pending", "Official logo not yet verified"));
+    }
+    profile.append(logoPanel);
     profile.append(make("h3", "", name));
     const category = type === "Metro" ? "Category A — metropolitan municipality" :
       type === "District" ? "Category C — district municipality" : "Category B — local municipality";
