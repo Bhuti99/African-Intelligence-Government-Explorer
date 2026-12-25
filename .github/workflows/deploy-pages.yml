@@ -25,9 +25,11 @@ jobs:
       - name: Validate application files
         run: |
           node --check app.js
+          node --check municipalities.js
           node --check service-worker.js
           python -m json.tool data/provinces.json > /dev/null
           python -m json.tool data/departments.json > /dev/null
+          python -m json.tool data/municipalities.json > /dev/null
           test -f index.html
           test -f styles.css
           test -f manifest.webmanifest
