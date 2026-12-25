@@ -1,7 +1,67 @@
-const provinces=["Eastern Cape","Free State","Gauteng","KwaZulu-Natal","Limpopo","Mpumalanga","Northern Cape","North West","Western Cape"];
+let provinces=["Eastern Cape","Free State","Gauteng","KwaZulu-Natal","Limpopo","Mpumalanga","Northern Cape","North West","Western Cape"];
 const provinceGrid=document.getElementById("provinceGrid");
 const provinceDetail=document.getElementById("provinceDetail");
-provinces.forEach((name,index)=>{const button=document.createElement("button");button.type="button";button.className="province-button";const number=String(index+1).padStart(2,"0");const numberSpan=document.createElement("span");numberSpan.textContent=number;const nameText=document.createTextNode(name);const arrow=document.createElement("span");arrow.textContent="↗";button.append(numberSpan,nameText,arrow);button.addEventListener("click",()=>{document.querySelectorAll(".province-button").forEach(item=>item.classList.remove("active"));button.classList.add("active");provinceDetail.replaceChildren();const label=document.createElement("span");label.className="detail-kicker";label.textContent="PROVINCE SELECTED";const title=document.createElement("h3");title.textContent=name;const description=document.createElement("p");description.textContent="The next data release will add this province’s Premier, legislature, departments, public contacts and verified source links.";const link=document.createElement("a");link.className="inline-link";link.href="https://www.gov.za/";link.target="_blank";link.rel="noopener";link.textContent="Visit the official government portal ↗";provinceDetail.append(label,title,description,link);});provinceGrid.appendChild(button);});
+function renderProvinceExplorer(records,metadata){
+  provinces=records.map(item=>item.name);
+  provinceGrid.replaceChildren();
+  records.forEach((province,index)=>{
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="province-button";
+    const number=document.createElement("span");
+    number.textContent=String(index+1).padStart(2,"0");
+    const name=document.createTextNode(province.name);
+    const arrow=document.createElement("span");
+    arrow.textContent="↗";
+    button.append(number,name,arrow);
+    button.addEventListener("click",()=>{
+      document.querySelectorAll(".province-button").forEach(item=>item.classList.remove("active"));
+      button.classList.add("active");
+      provinceDetail.replaceChildren();
+      const label=document.createElement("span");
+      label.className="detail-kicker";
+      label.textContent="PROVINCIAL GOVERNMENT PROFILE";
+      const title=document.createElement("h3");
+      title.textContent=province.name;
+      const description=document.createElement("p");
+      description.textContent="South Africa’s provincial sphere has its own Legislature, Premier and Executive Council. Use the official provincial portal for current government information. This explorer does not yet publish unverified office-holder names or contact details.";
+      provinceDetail.append(label,title,description);
+      const links=document.createElement("div");
+      links.className="province-profile-links";
+      const portal=document.createElement("a");
+      portal.className="inline-link";
+      portal.href=province.website;
+      portal.target="_blank";
+      portal.rel="noopener noreferrer";
+      portal.textContent="Official provincial government website ↗";
+      links.appendChild(portal);
+      if(province.legislature){
+        const legislature=document.createElement("a");
+        legislature.className="inline-link";
+        legislature.href=province.legislature;
+        legislature.target="_blank";
+        legislature.rel="noopener noreferrer";
+        legislature.textContent="Provincial Legislature ↗";
+        links.appendChild(legislature);
+      }
+      provinceDetail.appendChild(links);
+      const source=document.createElement("p");
+      source.className="source-note";
+      source.textContent="Directory source: "+metadata.sourceName+" · Last checked: "+metadata.lastChecked;
+      provinceDetail.appendChild(source);
+    });
+    provinceGrid.appendChild(button);
+  });
+}
+fetch("./data/provinces.json")
+  .then(response=>{if(!response.ok)throw new Error("Could not load province directory");return response.json();})
+  .then(data=>renderProvinceExplorer(data.provinces,data))
+  .catch(error=>{
+    console.warn("Using basic province list:",error);
+    renderProvinceExplorer(provinces.map(name=>({name,website:"https://www.gov.za/links/provincial-government",legislature:null})),{
+      sourceName:"South African Government provincial directory",lastChecked:"Please check the source page"
+    });
+  });
 const services=[
 ["Identity documents","Smart ID, birth certificates and civic registration","Home Affairs","https://www.dha.gov.za/"],
 ["Passports","Passport applications and travel documents","Home Affairs","https://www.dha.gov.za/"],
