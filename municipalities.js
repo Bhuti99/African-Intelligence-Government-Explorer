@@ -86,6 +86,7 @@
       card.type = "button";
       card.append(make("span", "municipality-type", type === "Metro" ? "CATEGORY A · METRO" : type === "District" ? "CATEGORY C · DISTRICT" : "CATEGORY B · LOCAL"));
       card.append(make("strong", "", name));
+      card.append(make("span", "municipality-logo-status", municipalityLogo(name) ? "Official logo image listed" : "Official logo to be verified"));
       card.append(make("span", "municipality-open", "Open profile →"));
       card.addEventListener("click", () => showProfile(name, type));
       cards.append(card);
