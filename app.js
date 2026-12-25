@@ -1,0 +1,33 @@
+const provinces=["Eastern Cape","Free State","Gauteng","KwaZulu-Natal","Limpopo","Mpumalanga","Northern Cape","North West","Western Cape"];
+const provinceGrid=document.getElementById("provinceGrid");
+const provinceDetail=document.getElementById("provinceDetail");
+provinces.forEach((name,index)=>{const button=document.createElement("button");button.type="button";button.className="province-button";const number=String(index+1).padStart(2,"0");const numberSpan=document.createElement("span");numberSpan.textContent=number;const nameText=document.createTextNode(name);const arrow=document.createElement("span");arrow.textContent="↗";button.append(numberSpan,nameText,arrow);button.addEventListener("click",()=>{document.querySelectorAll(".province-button").forEach(item=>item.classList.remove("active"));button.classList.add("active");provinceDetail.replaceChildren();const label=document.createElement("span");label.className="detail-kicker";label.textContent="PROVINCE SELECTED";const title=document.createElement("h3");title.textContent=name;const description=document.createElement("p");description.textContent="The next data release will add this province’s Premier, legislature, departments, public contacts and verified source links.";const link=document.createElement("a");link.className="inline-link";link.href="https://www.gov.za/";link.target="_blank";link.rel="noopener";link.textContent="Visit the official government portal ↗";provinceDetail.append(label,title,description,link);});provinceGrid.appendChild(button);});
+const services=[
+["Identity documents","Smart ID, birth certificates and civic registration","Home Affairs","https://www.dha.gov.za/"],
+["Passports","Passport applications and travel documents","Home Affairs","https://www.dha.gov.za/"],
+["Social grants","Grant information and application routes","SASSA","https://www.sassa.gov.za/"],
+["Healthcare","Public health services and facilities","Health","https://www.health.gov.za/"],
+["Education","Schools, learning and education support","Education","https://www.education.gov.za/"],
+["Housing","Housing programmes and application information","Human Settlements","https://www.dhs.gov.za/"],
+["Jobs & skills","Public employment and skills programmes","Employment","https://www.labour.gov.za/"],
+["Business support","Business registration and public support","CIPC","https://www.cipc.co.za/"]
+];
+const serviceGrid=document.getElementById("serviceGrid"),serviceDetail=document.getElementById("serviceDetail");
+services.forEach(item=>{const button=document.createElement("button");button.type="button";button.className="service-button";const title=document.createElement("strong");title.textContent=item[0];const description=document.createElement("small");description.textContent=item[1];button.append(title,description);button.addEventListener("click",()=>{document.querySelectorAll(".service-button").forEach(el=>el.classList.remove("active"));button.classList.add("active");serviceDetail.replaceChildren();const label=document.createElement("span");label.className="detail-kicker";label.textContent="SERVICE GUIDE / "+item[2].toUpperCase();const heading=document.createElement("h3");heading.textContent=item[0];const paragraph=document.createElement("p");paragraph.textContent=item[1]+". Check the responsible institution’s official website for current requirements, fees, appointments and application steps. This guide does not yet store live application data.";const link=document.createElement("a");link.className="inline-link";link.href=item[3];link.target="_blank";link.rel="noopener";link.textContent="Visit "+item[2]+" official website ↗";serviceDetail.append(label,heading,paragraph,link);});serviceGrid.appendChild(button);});
+const searchItems=[
+["National government","Presidency, Cabinet, national departments and Parliament","national"],
+["Provincial government","Explore South Africa’s nine provinces","provincial"],
+["Local government","Municipalities and community services","local"],
+["Identity documents","Smart ID and birth certificates","services"],
+["Passports","Passport applications","services"],
+["Social grants","SASSA grants and support","services"],
+["Healthcare","Public health services","services"],
+["Education","Schools and education support","services"],
+["Public Protector","Independent oversight and complaints","accountability"]
+];
+const search=document.getElementById("globalSearch"),results=document.getElementById("searchResults");
+search.addEventListener("input",()=>{const query=search.value.trim().toLowerCase();results.replaceChildren();if(!query){results.hidden=true;return;}const matches=searchItems.filter(item=>(item[0]+" "+item[1]).toLowerCase().includes(query));if(matches.length===0){const empty=document.createElement("p");empty.className="source-note";empty.textContent="No match yet. Try a broader search term.";results.appendChild(empty);}matches.forEach(item=>{const link=document.createElement("a");link.href="#"+item[2];const title=document.createElement("strong");title.textContent=item[0];const detail=document.createElement("small");detail.textContent=item[1];link.append(title,detail);link.addEventListener("click",()=>{results.hidden=true;search.value="";});results.appendChild(link);});results.hidden=false;});
+const menuToggle=document.getElementById("menuToggle"),mainNav=document.getElementById("mainNav");
+menuToggle.addEventListener("click",()=>{const isOpen=mainNav.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(isOpen));});
+mainNav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{mainNav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");}));
+document.addEventListener("keydown",event=>{if(event.key==="/"&&document.activeElement!==search&&document.activeElement.tagName!=="INPUT"&&document.activeElement.tagName!=="TEXTAREA"){event.preventDefault();search.focus();}});
