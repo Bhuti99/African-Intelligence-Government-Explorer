@@ -148,3 +148,26 @@ body[data-current-screen="home"] .hero{margin-top:24px}
 }
 @media(max-width:370px){.bottom-nav button{font-size:9px}.bottom-nav .nav-icon{font-size:18px}.department-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.sphere-card:hover,.mini-card:hover,.department-card:hover{transform:none}}
+
+
+/* Social-app style province to municipality explorer */
+.municipality-explorer{margin-top:18px;padding:22px;background:#fff;border:1px solid #dfe6ef;border-radius:16px;box-shadow:0 8px 28px #172b4508}
+.municipality-heading h3{margin:7px 0 4px;color:#172b45;font-size:23px;letter-spacing:-.5px}
+.municipality-intro{margin:0;color:#596a7d;font-size:13px}
+.municipality-toolbar{display:flex;align-items:center;gap:12px;margin:18px 0 12px}
+.municipality-search{flex:1;min-width:0;padding:12px 14px;border:1px solid #d8e0ea;border-radius:10px;background:#f7f9fc;color:#172b45;font:inherit;font-size:13px}
+.municipality-filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.municipality-filter{border:1px solid #dfe6ef;background:#fff;color:#52647a;border-radius:999px;padding:7px 13px;font:inherit;font-size:11px;cursor:pointer}
+.municipality-filter.active{background:#172b45;border-color:#172b45;color:#fff}
+.municipality-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.municipality-card{display:flex;flex-direction:column;align-items:flex-start;gap:7px;text-align:left;padding:14px;border:1px solid #e1e7ef;border-radius:12px;background:#fff;color:#172b45;cursor:pointer;transition:border-color .15s,transform .15s}
+.municipality-card:hover{border-color:#a77b2d;transform:translateY(-2px)}
+.municipality-card strong{font-size:13px;line-height:1.4}
+.municipality-type{font-size:9px;font-weight:800;letter-spacing:1px;color:#8a641f}
+.municipality-open{font-size:10px;color:#64748b;margin-top:2px}
+.municipality-profile{margin-top:16px;padding:18px;border:1px solid #d6e0eb;border-radius:12px;background:#f7f9fc}
+.municipality-profile h3{margin:5px 0;color:#172b45;font-size:20px}
+.municipality-profile p{font-size:13px;color:#52647a;line-height:1.65}
+.municipality-category{font-weight:700}
+.profile-close{display:block;margin-top:14px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;padding:8px 12px;color:#172b45;font:inherit;font-size:11px;cursor:pointer}
+@media(max-width:520px){.municipality-explorer{padding:16px}.municipality-cards{grid-template-columns:1fr}.municipality-toolbar{align-items:stretch;flex-direction:column}.municipality-heading h3{font-size:20px}}
