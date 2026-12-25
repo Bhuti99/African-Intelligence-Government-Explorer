@@ -360,3 +360,33 @@ h1,h2,h3,.brand strong,.section-heading,.sphere-card h3,.department-card h3,.eve
 @media(max-width:800px){.dashboard-section{margin:12px 14px;padding:23px 18px}.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-card{grid-template-columns:88px minmax(0,1fr);min-height:112px}.dashboard-art>b{width:42px;height:42px;font-size:22px}}
 @media(max-width:460px){.dashboard-heading{align-items:flex-start}.dashboard-heading p{font-size:11px;line-height:1.45}.dashboard-live{font-size:8px;padding:6px 8px}.dashboard-grid{gap:8px}.dashboard-card{grid-template-columns:1fr;min-height:0}.dashboard-art{height:82px;flex-direction:row;justify-content:flex-start;padding:0 12px}.dashboard-art:before{right:-25px;top:-48px}.dashboard-art:after{left:auto;right:35px;bottom:-35px}.dashboard-art>b{width:37px;height:37px;font-size:20px;border-radius:11px}.dashboard-art>small{font-size:7px;text-align:left}.dashboard-card-copy{padding:10px}.dashboard-card-copy>strong{font-size:12px}.dashboard-card-copy>small{font-size:9px;min-height:27px}.dashboard-card-copy>em{margin-top:7px;padding-top:6px;font-size:8px}}
 @media(max-width:360px){.dashboard-card-copy>small{font-size:8px}.dashboard-art{height:74px}}
+
+
+/* Government Tree - visual explanation of the three spheres */
+.government-tree-section{max-width:1120px;margin:24px auto;padding:32px 28px 26px;border:1px solid #e0e7ef;border-radius:22px;background:linear-gradient(180deg,#f8fbf8 0%,#fff 100%);text-align:center;overflow:hidden}
+.tree-heading{max-width:650px;margin:0 auto 20px}
+.tree-heading h2{margin:7px 0;font-size:clamp(27px,3vw,36px);line-height:1.08;letter-spacing:-1px;font-weight:950;color:#172b45}
+.tree-heading p{margin:0;color:#5c6c7b;font-size:13px;line-height:1.55}
+.tree-root{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:3px;width:min(270px,90%);margin:0 auto;padding:12px 18px;border-radius:15px;background:#173c32;color:#fff;box-shadow:0 7px 18px #173c3224}
+.tree-root>span{font-size:24px}
+.tree-root strong{font-size:14px;letter-spacing:1.5px;font-weight:950}
+.tree-root small{font-size:8px;letter-spacing:1px;color:#d4e7d9;font-weight:800}
+.tree-trunk{position:relative;width:5px;height:33px;margin:0 auto;background:#9a7740;border-radius:5px}
+.tree-trunk:before{content:"";position:absolute;left:50%;top:100%;width:min(660px,76vw);height:22px;transform:translateX(-50%);border-top:4px solid #9a7740;border-left:4px solid #9a7740;border-right:4px solid #9a7740;border-radius:16px 16px 0 0}
+.tree-branches{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;max-width:930px;margin:21px auto 0}
+.tree-branch{position:relative;display:flex;align-items:center;gap:13px;min-height:138px;padding:16px 14px;text-align:left;text-decoration:none;border:1px solid #dce5e9;border-radius:17px;background:#fff;box-shadow:0 5px 16px #172b450a;transition:transform .18s,box-shadow .18s}
+.tree-branch:before{content:"";position:absolute;left:50%;top:-22px;width:4px;height:22px;background:#9a7740;transform:translateX(-50%)}
+.tree-branch:hover{transform:translateY(-3px);box-shadow:0 10px 22px #172b4514}
+.tree-branch-icon{display:grid;place-items:center;flex:0 0 52px;height:52px;border-radius:15px;background:#f2e8d2;font-size:26px}
+.tree-provincial .tree-branch-icon{background:#dceee5}
+.tree-local .tree-branch-icon{background:#e1eaf4}
+.tree-branch-label{display:flex;flex-direction:column;min-width:0;gap:4px}
+.tree-branch-label small{font-size:8px;font-weight:900;letter-spacing:1.1px;color:#8a641f}
+.tree-branch-label strong{font-size:18px;font-weight:950;line-height:1.1;color:#172b45}
+.tree-branch-label em{font-size:10px;line-height:1.4;color:#5c6c7b;font-style:normal}
+.tree-branch-label b{margin-top:5px;font-size:9px;color:#28765b;font-weight:900}
+.tree-leaves{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px auto 0}
+.tree-leaves span{padding:7px 11px;border-radius:99px;background:#eaf2eb;color:#285c46;font-size:9px;font-weight:850}
+.tree-footnote{margin:15px 0 0;color:#637366;font-size:11px;font-weight:700}
+@media(max-width:700px){.government-tree-section{margin:14px 14px;padding:24px 14px 20px}.tree-trunk{height:24px}.tree-trunk:before{width:calc(100vw - 80px);height:15px}.tree-branches{gap:9px;margin-top:15px}.tree-branch{flex-direction:column;align-items:flex-start;gap:8px;min-height:155px;padding:11px 9px}.tree-branch:before{top:-16px;height:16px}.tree-branch-icon{flex-basis:38px;width:38px;height:38px;border-radius:12px;font-size:20px}.tree-branch-label strong{font-size:14px}.tree-branch-label em{font-size:9px}.tree-branch-label b{font-size:8px}.tree-leaves{gap:6px}.tree-leaves span{font-size:8px;padding:6px 8px}}
+@media(max-width:390px){.tree-branches{grid-template-columns:1fr;max-width:300px;gap:12px}.tree-trunk:before{width:4px;height:18px;border:0;border-left:4px solid #9a7740;border-radius:0}.tree-branch{flex-direction:row;align-items:center;min-height:90px;padding:12px}.tree-branch:before{display:none}.tree-branch-icon{flex-basis:46px;width:46px;height:46px}.tree-branch-label strong{font-size:16px}.tree-branch-label em{font-size:10px}.tree-branch-label b{font-size:9px}}
