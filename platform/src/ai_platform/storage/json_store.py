@@ -16,10 +16,7 @@ class JsonRecordStore:
     def save(self, records: Iterable[SourceRecord]) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         payload = [record.to_dict() for record in records]
-        self.path.write_text(
-            json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
-            encoding="utf-8",
-        )
+        self.path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     def load(self) -> list[dict]:
         if not self.path.exists():
@@ -32,7 +29,4 @@ class JsonRecordStore:
         updated = [item for item in existing if item.get("record_id") != record.record_id]
         updated.append(record.to_dict())
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.path.write_text(
-            json.dumps(updated, ensure_ascii=False, indent=2) + "\\n",
-            encoding="utf-8",
-        )
+        self.path.write_text(json.dumps(updated, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
