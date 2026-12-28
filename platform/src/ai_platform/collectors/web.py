@@ -133,8 +133,8 @@ class PublicWebCollector:
         if ip is not None and (not ip.is_global):
             raise CollectionError("Private, loopback, and non-public IP addresses are blocked")
 
-        if not any(host == allowed or host.endswith("." + allowed) for allowed in self.allowed_hosts):
-            raise CollectionError(f"Host '{host}' is not in the allowlist")
+        if host not in self.allowed_hosts:
+            raise CollectionError(f"Host '{host}' is not explicitly in the allowlist")
         if parsed.fragment:
             parsed = parsed._replace(fragment="")
         return parsed
