@@ -1,0 +1,9 @@
+# Local Python environment
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Collected research data may contain material requiring review
+data/collected_records.json
