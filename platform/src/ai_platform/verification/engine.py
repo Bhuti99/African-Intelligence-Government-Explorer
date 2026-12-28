@@ -33,10 +33,7 @@ class VerificationReport:
             "records_with_warnings": self.records_with_warnings,
             "outcome": self.outcome,
             "findings": [asdict(item) for item in self.findings],
-            "notice": (
-                "Passing these checks does not prove that a record is accurate "
-                "or that its source is authoritative. Human review is required."
-            ),
+            "notice": "Passing these checks does not prove factual accuracy or source authority. Human review is required.",
         }
 
 
@@ -49,12 +46,12 @@ def _canonical_url(value: str) -> str:
 
 
 def _content_fingerprint(value: str) -> str:
-    normalized = re.sub(r"\\s+", " ", value).strip().casefold()
+    normalized = re.sub(r"\s+", " ", value).strip().casefold()
     return hashlib.sha256(normalized.encode("utf-8")).hexdigest()
 
 
 def verify_records(records: list[dict[str, Any]]) -> VerificationReport:
-    """Check structure, provenance, timestamps and duplicates without changing records."""
+    """Check record structure and provenance without changing records."""
     findings: list[VerificationFinding] = []
     seen_urls: dict[str, str] = {}
     seen_content: dict[str, str] = {}
@@ -76,15 +73,12 @@ def verify_records(records: list[dict[str, Any]]) -> VerificationReport:
             if not isinstance(value, str) or not value.strip():
                 add(record_id, f"missing_{field}", "error", f"Required field '{field}' is missing or empty.")
 
-        title = record.get("title")
-        content = record.get("content")
-        source_url = record.get("source_url")
-        retrieved_at = record.get("retrieved_at")
+        title, content = record.get("title"), record.get("content")
+        source_url, retrieved_at = record.get("source_url"), record.get("retrieved_at")
         status = record.get("review_status", "needs_review")
 
-        if isinstance(title, str) and title.strip() and isinstance(content, str) and content.strip():
-            if len(content.strip()) < 40:
-                add(record_id, "very_short_content", "warning", "Content is unusually short; check whether the page was captured completely.")
+        if isinstance(title, str) and title.strip() and isinstance(content, str) and content.strip() and len(content.strip()) < 40:
+            add(record_id, "very_short_content", "warning", "Content is unusually short; check whether the page was captured completely.")
 
         canonical = None
         if isinstance(source_url, str) and source_url.strip():
@@ -117,16 +111,11 @@ def verify_records(records: list[dict[str, Any]]) -> VerificationReport:
                 if timestamp.tzinfo is None or timestamp.utcoffset() is None:
                     raise ValueError
             except ValueError:
-                add(record_id, "invalid_retrieval_timestamp", "error", "retrieved_at must be a valid timezone-aware ISO-8601 timestamp.")
+                add(record_id, "invalid_retrieval_timestamp", "error", "retrieved_at must be a timezone-aware ISO-8601 timestamp.")
 
         if status not in ("needs_review", "verified", "rejected"):
             add(record_id, "invalid_review_status", "error", "review_status must be needs_review, verified, or rejected.")
         elif status == "verified":
             add(record_id, "already_marked_verified", "warning", "Record is marked verified; confirm human approval and retain review evidence.")
 
-    return VerificationReport(
-        records_checked=len(records),
-        records_with_errors=len(errors_by_record),
-        records_with_warnings=len(warnings_by_record),
-        findings=tuple(findings),
-    )
+    return VerificationReport(len(records), len(errors_by_record), len(warnings_by_record), tuple(findings))
